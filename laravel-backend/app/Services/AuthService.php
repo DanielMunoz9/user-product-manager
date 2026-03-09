@@ -65,9 +65,11 @@ class AuthService
             ]);
         }
 
-        request()->session()->regenerate();
+        if (request()->hasSession()) {
+            request()->session()->regenerate();
+        }
 
-        return Auth::user();
+        return Auth::user() ?? throw new \Illuminate\Auth\AuthenticationException('Authentication failed.');
     }
 
     /**
@@ -79,10 +81,12 @@ class AuthService
      */
     public function logout(): void
     {
-        Auth::logout();
+        Auth::guard('web')->logout();
 
-        request()->session()->invalidate();
-        request()->session()->regenerateToken();
+        if (request()->hasSession()) {
+            request()->session()->invalidate();
+            request()->session()->regenerateToken();
+        }
     }
 
     /**

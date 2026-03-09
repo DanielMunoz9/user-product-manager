@@ -28,8 +28,11 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Restricción CHECK nativa de PostgreSQL para garantizar valores válidos de rol
-        DB::statement("ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin', 'user'))");
+        // Restricción CHECK nativa para garantizar valores válidos de rol.
+        // Solo se aplica en PostgreSQL (SQLite no soporta ALTER TABLE ADD CONSTRAINT).
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement("ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin', 'user'))");
+        }
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();

@@ -46,10 +46,10 @@ class PurchaseController extends Controller
                     'price' => $result['product']->price,
                 ],
                 'quantity'        => $result['quantity'],
-                'unit_price'      => $result['unit_price'],
-                'total_price'     => $result['total_price'],
+                'unit_price'      => (float) $result['unit_price'],
+                'total_price'     => (float) $result['total_price'],
                 'remaining_stock' => $result['remaining_stock'],
             ],
-        ], 201);
+        ], 201, [], JSON_PRESERVE_ZERO_FRACTION);
     }
 }

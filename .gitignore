@@ -1,0 +1,40 @@
+# ============================================================
+# Root .gitignore — User Product Manager
+# ============================================================
+
+# Directorio de instalación base Laravel (no forma parte del entregable)
+laravel-temp/
+
+# Notas personales
+.notes
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ============================================================
+# Laravel Backend
+# ============================================================
+laravel-backend/vendor/
+laravel-backend/.env
+laravel-backend/.env.backup
+laravel-backend/storage/logs/*.log
+laravel-backend/storage/framework/cache/
+laravel-backend/storage/framework/sessions/
+laravel-backend/storage/framework/views/
+laravel-backend/bootstrap/cache/*.php
+laravel-backend/node_modules/
+
+# ============================================================
+# Angular Frontend
+# ============================================================
+angular-frontend/node_modules/
+angular-frontend/dist/
+angular-frontend/.angular/
+angular-frontend/.env

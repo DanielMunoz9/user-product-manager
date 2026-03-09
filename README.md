@@ -1,6 +1,6 @@
 # User Product Manager
 
-Sistema de gestión de usuarios y productos construido con **Laravel 11** (API REST) y **Angular 18** (SPA), siguiendo principios de arquitectura limpia, SOLID y buenas prácticas de seguridad para entornos de producción.
+Sistema de gestión de usuarios y productos construido con **Laravel 12** (API REST) y **Angular 18** (SPA), siguiendo principios de arquitectura limpia, SOLID y buenas prácticas de seguridad para entornos de producción.
 
 ---
 
@@ -8,7 +8,7 @@ Sistema de gestión de usuarios y productos construido con **Laravel 11** (API R
 
 ```
 Proyecto_Laravel_Angular/
-├── laravel-backend/               # API REST Laravel 11
+├── laravel-backend/               # API REST Laravel 12
 │   ├── app/
 │   │   ├── Http/
 │   │   │   ├── Controllers/       # AuthController, UserController, ProductController, PurchaseController
@@ -26,7 +26,7 @@ Proyecto_Laravel_Angular/
 │   │   │   └── ProductRepository.php
 │   │   └── Services/              # AuthService, UserService, ProductService, PurchaseService
 │   ├── bootstrap/
-│   │   └── app.php                # Configuración L11: rutas, middleware, excepciones
+│   │   └── app.php                # Configuración L12: rutas, middleware, excepciones
 │   ├── config/
 │   │   └── cors.php               # CORS para Angular frontend
 │   ├── database/
@@ -73,7 +73,7 @@ Proyecto_Laravel_Angular/
 
 ---
 
-## Instalación del backend (Laravel 11)
+## Instalación del backend (Laravel 12)
 
 ### 1. Clonar e instalar dependencias
 
@@ -208,8 +208,8 @@ Los artefactos de build se generan en `dist/angular-frontend/browser/`.
 
 | Rol   | Email                | Contraseña   |
 |-------|----------------------|--------------|
-| Admin | admin@example.com    | Admin@1234   |
-| User  | user@example.com     | User@1234    |
+| Admin | admin@userproduct.com | Admin1234!   |
+| User  | user@userproduct.com  | User1234!    |
 
 ---
 
@@ -266,7 +266,7 @@ Todas las respuestas siguen el siguiente esquema:
   "data": {
     "id": 1,
     "name": "Administrador",
-    "email": "admin@example.com",
+    "email": "admin@userproduct.com",
     "role": "admin"
   }
 }
@@ -374,7 +374,7 @@ Todas las respuestas siguen el siguiente esquema:
 ### Historial de commits sugerido
 
 ```
-feat(backend): initial project setup - Laravel 11 + PostgreSQL config
+feat(backend): initial project setup - Laravel 12 + PostgreSQL config
 
 feat(backend): add User and Product models with migrations and seeders
 

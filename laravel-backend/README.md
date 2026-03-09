@@ -1,6 +1,6 @@
 # API REST – User Product Manager
 
-API REST desarrollada con **Laravel 11** y **PostgreSQL** para gestión de usuarios, productos y compras con autenticación basada en cookies HTTPOnly (Laravel Sanctum).
+API REST desarrollada con **Laravel 12** y **PostgreSQL** para gestión de usuarios, productos y compras con autenticación basada en cookies HTTPOnly (Laravel Sanctum).
 
 ---
 
@@ -9,7 +9,7 @@ API REST desarrollada con **Laravel 11** y **PostgreSQL** para gestión de usuar
 | Tecnología     | Versión  |
 |----------------|----------|
 | PHP            | >= 8.2   |
-| Laravel        | 11.x     |
+| Laravel        | 12.x     |
 | PostgreSQL     | >= 15    |
 | Laravel Sanctum| 4.x      |
 
@@ -128,7 +128,7 @@ laravel-backend/
 │   ├── Repositories/        # Interfaces y implementaciones del patrón Repository
 │   └── Services/            # AuthService, UserService, ProductService, PurchaseService
 ├── bootstrap/
-│   └── app.php              # Registro de rutas, middlewares y manejo de excepciones (Laravel 11)
+│   └── app.php              # Registro de rutas, middlewares y manejo de excepciones (Laravel 12)
 ├── database/
 │   ├── factories/           # UserFactory, ProductFactory
 │   ├── migrations/          # Migraciones de users, products, purchases

@@ -11,12 +11,12 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /*
 |--------------------------------------------------------------------------
-| Bootstrap de la Aplicación (Laravel 11)
+| Bootstrap de la Aplicación (Laravel 12)
 |--------------------------------------------------------------------------
 |
-| En Laravel 11 la configuración de rutas, middleware y manejo de
+| En Laravel 12 la configuración de rutas, middleware y manejo de
 | excepciones se centraliza en este archivo en lugar de
-| RouteServiceProvider / Kernel.php (ambos eliminados en L11).
+| RouteServiceProvider / Kernel.php (eliminados desde L11).
 |
 */
 

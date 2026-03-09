@@ -36,7 +36,7 @@ export const passwordStrengthValidator: ValidatorFn = (
     uppercase:   /[A-Z]/.test(value),
     lowercase:   /[a-z]/.test(value),
     number:      /[0-9]/.test(value),
-    special:     /[@$!%*#?&]/.test(value),
+    special:     /[^A-Za-z0-9\s]/.test(value),
   };
 
   const failed = Object.entries(rules)

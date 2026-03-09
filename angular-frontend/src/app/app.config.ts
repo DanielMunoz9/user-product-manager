@@ -1,4 +1,4 @@
-import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
 import { authInterceptor } from '@core/interceptors/auth.interceptor';
@@ -10,6 +10,9 @@ import { APP_ROUTES } from './app.routes';
  *
  * Se utiliza el nuevo sistema de configuración funcional que reemplaza
  * a NgModules en aplicaciones modernas de Angular 18.
+ *
+ * Nota: Se omite withFetch() deliberadamente para que Angular use
+ * XMLHttpRequest, que lee correctamente el cookie XSRF-TOKEN de Sanctum.
  */
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -23,9 +26,8 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions(),
     ),
 
-    // HttpClient con Fetch API, interceptor de auth y manejo centralizado de errores
+    // HttpClient con interceptor de auth y manejo centralizado de errores
     provideHttpClient(
-      withFetch(),
       withInterceptors([authInterceptor, errorInterceptor]),
     ),
   ],

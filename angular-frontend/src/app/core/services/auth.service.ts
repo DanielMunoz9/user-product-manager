@@ -7,7 +7,7 @@ import {
   RegisterData,
   User,
 } from '@shared/interfaces/models.interface';
-import { Observable, tap } from 'rxjs';
+import { Observable, switchMap, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 /**
@@ -25,7 +25,10 @@ export class AuthService {
   private readonly router = inject(Router);
 
   /** URL base de la API */
-  private readonly apiUrl = `${environment.apiUrl}/auth`;
+  private readonly apiUrl   = `${environment.apiUrl}/auth`;
+
+  /** URL raíz del backend (sin /api) para el CSRF cookie de Sanctum */
+  private readonly baseUrl  = environment.apiUrl.replace('/api', '');
 
   /**
    * Estado interno del usuario autenticado.
@@ -46,15 +49,31 @@ export class AuthService {
   readonly isAdmin = computed(() => this._currentUser()?.role === 'admin');
 
   /**
+   * Solicita el CSRF cookie de Sanctum.
+   *
+   * Debe llamarse antes de cualquier POST/PUT/DELETE para que
+   * el navegador reciba el XSRF-TOKEN y lo incluya automáticamente.
+   *
+   * @returns Observable vacío (204 No Content).
+   */
+  private getCsrfCookie(): Observable<void> {
+    return this.http.get<void>(`${this.baseUrl}/sanctum/csrf-cookie`);
+  }
+
+  /**
    * Registra un nuevo usuario en el sistema.
    *
    * @param data Datos del formulario de registro.
    * @returns Observable con el usuario creado.
    */
   register(data: RegisterData): Observable<ApiResponse<User>> {
-    return this.http
-      .post<ApiResponse<User>>(`${this.apiUrl}/register`, data)
-      .pipe(tap((res) => this._currentUser.set(res.data)));
+    return this.getCsrfCookie().pipe(
+      switchMap(() =>
+        this.http
+          .post<ApiResponse<User>>(`${this.apiUrl}/register`, data)
+          .pipe(tap((res) => this._currentUser.set(res.data))),
+      ),
+    );
   }
 
   /**
@@ -66,9 +85,13 @@ export class AuthService {
    * @returns Observable con el usuario autenticado.
    */
   login(credentials: LoginCredentials): Observable<ApiResponse<User>> {
-    return this.http
-      .post<ApiResponse<User>>(`${this.apiUrl}/login`, credentials)
-      .pipe(tap((res) => this._currentUser.set(res.data)));
+    return this.getCsrfCookie().pipe(
+      switchMap(() =>
+        this.http
+          .post<ApiResponse<User>>(`${this.apiUrl}/login`, credentials)
+          .pipe(tap((res) => this._currentUser.set(res.data))),
+      ),
+    );
   }
 
   /**

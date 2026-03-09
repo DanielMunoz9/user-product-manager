@@ -6,7 +6,13 @@
     <div class="flex items-center gap-6">
       <a routerLink="/admin/users"    class="text-sm text-gray-600 hover:text-primary-600 font-medium">Usuarios</a>
       <a routerLink="/admin/products" class="text-sm text-gray-600 hover:text-primary-600 font-medium">Productos</a>
-      <span class="text-sm text-gray-500" aria-label="Usuario actual">{{ authService.currentUser()?.name }}</span>
+      <a routerLink="/admin/profile"  class="text-sm text-gray-600 hover:text-primary-600 font-medium">Mi Perfil</a>
+      <span class="text-sm text-gray-500">{{ authService.currentUser()?.name }}</span>
+      <button
+        (click)="logout()"
+        class="text-sm text-red-500 hover:text-red-700 font-medium transition-colors">
+        Cerrar sesión
+      </button>
     </div>
   </nav>
 

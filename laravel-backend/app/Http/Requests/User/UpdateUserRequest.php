@@ -48,7 +48,7 @@ class UpdateUserRequest extends FormRequest
                 'min:8',
                 'regex:/[A-Z]/',
                 'regex:/[0-9]/',
-                'regex:/[@$!%*#?&]/',
+                'regex:/[^A-Za-z0-9\s]/',
             ],
             'role'     => ['sometimes', Rule::in([User::ROLE_ADMIN, User::ROLE_USER])],
         ];

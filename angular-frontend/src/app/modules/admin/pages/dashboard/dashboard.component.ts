@@ -71,4 +71,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
         },
       });
   }
+
+  /**
+   * Cierra la sesión del administrador.
+   */
+  logout(): void {
+    this.authService.logout().subscribe();
+  }
 }

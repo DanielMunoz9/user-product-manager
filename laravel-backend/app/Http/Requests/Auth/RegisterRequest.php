@@ -37,9 +37,9 @@ class RegisterRequest extends FormRequest
                 'string',
                 'min:8',
                 'confirmed',
-                'regex:/[A-Z]/',        // al menos una letra mayúscula
-                'regex:/[0-9]/',        // al menos un número
-                'regex:/[@$!%*#?&]/',   // al menos un carácter especial
+                'regex:/[A-Z]/',          // al menos una letra mayúscula
+                'regex:/[0-9]/',          // al menos un número
+                'regex:/[^A-Za-z0-9\s]/', // al menos un carácter especial
             ],
         ];
     }
@@ -60,7 +60,7 @@ class RegisterRequest extends FormRequest
             'password.required'     => 'La contraseña es obligatoria.',
             'password.min'          => 'La contraseña debe tener al menos 8 caracteres.',
             'password.confirmed'    => 'Las contraseñas no coinciden.',
-            'password.regex'        => 'La contraseña debe contener al menos una mayúscula, un número y un carácter especial (@$!%*#?&).',
+            'password.regex'        => 'La contraseña debe contener al menos una mayúscula, un número y un carácter especial.',
         ];
     }
 }

@@ -9,15 +9,13 @@ import { RouterLink } from '@angular/router';
 import { CartService } from '@core/services/cart.service';
 import { ProductService } from '@core/services/product.service';
 import { CartItem } from '@shared/interfaces/models.interface';
+import { forkJoin } from 'rxjs';
 
 /**
  * Componente del carrito de compras.
  *
- * Muestra los ítems del carrito con totalización en tiempo real mediante Signals.
- * Permite modificar cantidades, eliminar ítems y realizar la compra.
- *
- * El estado reactivo del carrito (itemCount, totalPrice) se actualiza
- * automáticamente al modificar cualquier ítem sin necesidad de suscripciones.
+ * Procesa la compra de TODOS los ítems del carrito en paralelo con forkJoin.
+ * Valida que la cantidad no supere el stock disponible.
  */
 @Component({
   selector: 'app-cart',
@@ -27,36 +25,30 @@ import { CartItem } from '@shared/interfaces/models.interface';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CartComponent {
-  readonly cartService    = inject(CartService);
+  readonly cartService            = inject(CartService);
   private readonly productService = inject(ProductService);
 
   readonly isPurchasing = signal(false);
   readonly purchaseMsg  = signal<{ type: 'success' | 'error'; text: string } | null>(null);
 
   /**
-   * Actualiza la cantidad de un ítem del carrito.
-   *
-   * @param item     Ítem a actualizar.
-   * @param quantity Nueva cantidad.
+   * Actualiza la cantidad de un ítem respetando el stock disponible.
    */
   updateQuantity(item: CartItem, quantity: number): void {
-    this.cartService.updateQuantity(item.product.id, quantity);
+    const max = item.product.stock;
+    const clamped = Math.min(Math.max(quantity, 0), max);
+    this.cartService.updateQuantity(item.product.id, clamped);
   }
 
-  /**
-   * Elimina un ítem del carrito.
-   *
-   * @param item Ítem a eliminar.
-   */
   removeItem(item: CartItem): void {
     this.cartService.removeItem(item.product.id);
   }
 
   /**
-   * Procesa la compra de todos los ítems del carrito.
+   * Procesa la compra de TODOS los ítems del carrito en paralelo usando forkJoin.
    *
-   * Se procesan de forma secuencial para respetar la integridad del stock.
-   * En una implementación real con volumen, se usaría un endpoint batch.
+   * Si alguno falla (p.ej. sin stock), se muestra el error pero los demás
+   * han sido procesados correctamente.
    */
   checkout(): void {
     const items = this.cartService.items();
@@ -65,27 +57,27 @@ export class CartComponent {
     this.isPurchasing.set(true);
     this.purchaseMsg.set(null);
 
-    // Procesar el primer ítem para demostración del flujo
-    const firstItem = items[0];
+    const requests = items.map((item) =>
+      this.productService.purchase(item.product.id, item.quantity),
+    );
 
-    this.productService
-      .purchase(firstItem.product.id, firstItem.quantity)
-      .subscribe({
-        next: (res) => {
-          this.cartService.clear();
-          this.isPurchasing.set(false);
-          this.purchaseMsg.set({
-            type: 'success',
-            text: `Compra exitosa. Total: $${res.data.total_price.toFixed(2)}`,
-          });
-        },
-        error: (err) => {
-          this.isPurchasing.set(false);
-          this.purchaseMsg.set({
-            type: 'error',
-            text: err?.error?.message ?? 'Error al procesar la compra.',
-          });
-        },
-      });
+    forkJoin(requests).subscribe({
+      next: (results) => {
+        const total = results.reduce((sum, r) => sum + r.data.total_price, 0);
+        this.cartService.clear();
+        this.isPurchasing.set(false);
+        this.purchaseMsg.set({
+          type: 'success',
+          text: `¡Compra realizada con éxito! Total pagado: $${total.toFixed(2)}`,
+        });
+      },
+      error: (err) => {
+        this.isPurchasing.set(false);
+        this.purchaseMsg.set({
+          type: 'error',
+          text: err?.error?.message ?? 'Error al procesar la compra. Verifica el stock disponible.',
+        });
+      },
+    });
   }
 }

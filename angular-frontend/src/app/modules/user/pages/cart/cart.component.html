@@ -55,13 +55,17 @@
                 <span class="w-8 text-center font-semibold text-gray-800" aria-live="polite">{{ item.quantity }}</span>
                 <button
                   (click)="updateQuantity(item, item.quantity + 1)"
+                  [disabled]="item.quantity >= item.product.stock"
                   [attr.aria-label]="'Aumentar cantidad de ' + item.product.name"
                   class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center
-                         hover:bg-gray-100 text-gray-600 font-bold transition-colors"
+                         hover:bg-gray-100 disabled:opacity-30 text-gray-600 font-bold transition-colors"
                 >
                   +
                 </button>
               </div>
+              @if (item.quantity >= item.product.stock) {
+                <span class="text-xs text-amber-500 font-medium">Máx. stock</span>
+              }
 
               <!-- Subtotal -->
               <div class="w-24 text-right">

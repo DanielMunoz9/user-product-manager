@@ -32,6 +32,14 @@ export const ADMIN_ROUTES: Routes = [
     title: 'Gestión de productos',
   },
   {
+    path: 'profile',
+    loadComponent: () =>
+      import('./pages/profile/profile.component').then(
+        (m) => m.ProfileComponent,
+      ),
+    title: 'Mi perfil',
+  },
+  {
     path: '',
     redirectTo: 'dashboard',
     pathMatch: 'full',

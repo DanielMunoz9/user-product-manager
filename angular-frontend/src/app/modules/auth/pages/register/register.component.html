@@ -85,15 +85,24 @@
           <p class="mt-1 text-xs text-red-500">La contraseña es obligatoria.</p>
         }
         @if (passwordControl.touched && passwordControl.hasError('passwordStrength')) {
-          <div class="mt-1 text-xs text-red-500">
-            <p>La contraseña debe cumplir los siguientes requisitos:</p>
-            <ul class="list-disc ml-4 mt-1">
-              <li>Mínimo 8 caracteres</li>
-              <li>Al menos una letra mayúscula (A-Z)</li>
-              <li>Al menos una letra minúscula (a-z)</li>
-              <li>Al menos un número (0-9)</li>
-              <li>Al menos un carácter especial (@$!%*#?&amp;)</li>
-            </ul>
+          <div class="mt-2 text-xs space-y-1">
+            <p class="font-medium text-gray-600">La contraseña debe cumplir:</p>
+            @let failed = passwordControl.getError('passwordStrength').failed;
+            <p [class]="failed.includes('minLength') ? 'text-red-500' : 'text-green-600'">
+              {{ failed.includes('minLength') ? '✗' : '✓' }} Mínimo 8 caracteres
+            </p>
+            <p [class]="failed.includes('uppercase') ? 'text-red-500' : 'text-green-600'">
+              {{ failed.includes('uppercase') ? '✗' : '✓' }} Al menos una letra mayúscula (A-Z)
+            </p>
+            <p [class]="failed.includes('lowercase') ? 'text-red-500' : 'text-green-600'">
+              {{ failed.includes('lowercase') ? '✗' : '✓' }} Al menos una letra minúscula (a-z)
+            </p>
+            <p [class]="failed.includes('number') ? 'text-red-500' : 'text-green-600'">
+              {{ failed.includes('number') ? '✗' : '✓' }} Al menos un número (0-9)
+            </p>
+            <p [class]="failed.includes('special') ? 'text-red-500' : 'text-green-600'">
+              {{ failed.includes('special') ? '✗' : '✓' }} Al menos un carácter especial (!&#64;#$%&amp;*...)
+            </p>
           </div>
         }
       </div>

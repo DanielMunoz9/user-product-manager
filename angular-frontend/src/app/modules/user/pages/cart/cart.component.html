@@ -1,0 +1,113 @@
+<div class="min-h-screen bg-gray-50 p-8">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Encabezado -->
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-bold text-gray-800">Carrito de compras</h1>
+      <a routerLink="/catalog" class="text-sm text-primary-600 hover:underline">
+        Seguir comprando
+      </a>
+    </div>
+
+    <!-- Mensaje de resultado -->
+    @if (purchaseMsg(); as msg) {
+      <div
+        class="mb-4 p-3 rounded-lg text-sm"
+        [class.bg-green-50]="msg.type === 'success'"
+        [class.border-green-300]="msg.type === 'success'"
+        [class.text-green-700]="msg.type === 'success'"
+        [class.bg-red-50]="msg.type === 'error'"
+        [class.border-red-300]="msg.type === 'error'"
+        [class.text-red-700]="msg.type === 'error'"
+      >
+        {{ msg.text }}
+      </div>
+    }
+
+    @if (cartService.isEmpty()) {
+      <div class="bg-white rounded-xl shadow p-12 text-center">
+        <p class="text-gray-400 text-lg mb-4">Tu carrito esta vacio.</p>
+        <a routerLink="/catalog"
+           class="inline-block bg-primary-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors">
+          Ver productos
+        </a>
+      </div>
+    } @else {
+      <!-- Lista de items -->
+      <div class="bg-white rounded-xl shadow overflow-hidden mb-6">
+        <div class="divide-y divide-gray-100">
+          @for (item of cartService.items(); track item.product.id) {
+            <div class="p-5 flex items-center gap-4">
+              <div class="flex-1">
+                <h3 class="font-semibold text-gray-800">{{ item.product.name }}</h3>
+                <p class="text-sm text-gray-500">{{ item.product.price | currency: 'USD' }} por unidad</p>
+              </div>
+
+              <div class="flex items-center gap-2" role="group" [attr.aria-label]="'Cantidad de ' + item.product.name">
+                <button
+                  (click)="updateQuantity(item, item.quantity - 1)"
+                  [attr.aria-label]="'Reducir cantidad de ' + item.product.name"
+                  class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center
+                         hover:bg-gray-100 text-gray-600 font-bold transition-colors"
+                >
+                  -
+                </button>
+                <span class="w-8 text-center font-semibold text-gray-800" aria-live="polite">{{ item.quantity }}</span>
+                <button
+                  (click)="updateQuantity(item, item.quantity + 1)"
+                  [attr.aria-label]="'Aumentar cantidad de ' + item.product.name"
+                  class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center
+                         hover:bg-gray-100 text-gray-600 font-bold transition-colors"
+                >
+                  +
+                </button>
+              </div>
+
+              <!-- Subtotal -->
+              <div class="w-24 text-right">
+                <span class="font-bold text-gray-800">{{ item.subtotal | currency: 'USD' }}</span>
+              </div>
+
+              <!-- Eliminar -->
+              <button
+                (click)="removeItem(item)"
+                class="text-red-400 hover:text-red-600 transition-colors ml-2"
+                aria-label="Eliminar item"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Resumen del total -->
+      <div class="bg-white rounded-xl shadow p-5">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-gray-600">Productos ({{ cartService.itemCount() }})</span>
+          <span class="font-bold text-gray-800">{{ cartService.totalPrice() | currency: 'USD' }}</span>
+        </div>
+        <hr class="my-3 border-gray-100" />
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-lg font-bold text-gray-800">Total</span>
+          <span class="text-xl font-bold text-primary-600">{{ cartService.totalPrice() | currency: 'USD' }}</span>
+        </div>
+        <button
+          (click)="checkout()"
+          [disabled]="isPurchasing()"
+          class="w-full bg-primary-600 hover:bg-primary-700 disabled:bg-primary-300
+                 text-white font-semibold py-3 rounded-lg transition-colors"
+        >
+          @if (isPurchasing()) {
+            Procesando compra...
+          } @else {
+            Confirmar compra
+          }
+        </button>
+      </div>
+    }
+  </div>
+</div>

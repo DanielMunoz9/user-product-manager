@@ -1,0 +1,53 @@
+<div class="min-h-screen bg-gray-50">
+
+  <!-- Barra de navegación del admin -->
+  <nav role="navigation" aria-label="Menú de administración" class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between shadow-sm">
+    <span class="text-lg font-bold text-gray-800">Panel de Administración</span>
+    <div class="flex items-center gap-6">
+      <a routerLink="/admin/users"    class="text-sm text-gray-600 hover:text-primary-600 font-medium">Usuarios</a>
+      <a routerLink="/admin/products" class="text-sm text-gray-600 hover:text-primary-600 font-medium">Productos</a>
+      <span class="text-sm text-gray-500" aria-label="Usuario actual">{{ authService.currentUser()?.name }}</span>
+    </div>
+  </nav>
+
+  <main role="main" class="p-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Resumen del sistema</h1>
+
+    @if (isLoading()) {
+      <p class="text-gray-400 text-sm" aria-live="polite" role="status">Cargando estadísticas...</p>
+    } @else {
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Card de usuarios -->
+        <a routerLink="/admin/users"
+           class="bg-white rounded-xl shadow p-6 flex items-center gap-4 hover:shadow-md transition-shadow">
+          <div class="bg-blue-100 rounded-full p-4">
+            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500 font-medium">Total de usuarios</p>
+            <p class="text-3xl font-bold text-gray-800">{{ totalUsers() }}</p>
+          </div>
+        </a>
+
+        <!-- Card de productos -->
+        <a routerLink="/admin/products"
+           class="bg-white rounded-xl shadow p-6 flex items-center gap-4 hover:shadow-md transition-shadow">
+          <div class="bg-green-100 rounded-full p-4">
+            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500 font-medium">Total de productos</p>
+            <p class="text-3xl font-bold text-gray-800">{{ totalProducts() }}</p>
+          </div>
+        </a>
+      </div>
+    }
+  </main>
+</div>

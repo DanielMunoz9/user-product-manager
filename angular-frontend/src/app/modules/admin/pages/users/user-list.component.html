@@ -1,0 +1,98 @@
+<div class="p-8">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-bold text-gray-800">Gestión de usuarios</h2>
+    <a routerLink="/admin/dashboard" class="text-sm text-primary-600 hover:underline">
+      Volver al panel
+    </a>
+  </div>
+
+  <!-- Error global -->
+  @if (errorMsg()) {
+    <div class="mb-4 p-3 bg-red-50 border border-red-300 rounded-lg text-red-700 text-sm">
+      {{ errorMsg() }}
+    </div>
+  }
+
+  <!-- Estado de carga -->
+  @if (isLoading()) {
+    <p class="text-gray-400 text-sm" aria-live="polite" role="status">Cargando usuarios...</p>
+  } @else {
+    <!-- Tabla de usuarios -->
+    <div class="bg-white rounded-xl shadow overflow-hidden">
+      <table class="w-full text-sm" role="table" aria-label="Tabla de usuarios">
+        <thead class="bg-gray-50 border-b border-gray-200">
+          <tr>
+            <th class="px-6 py-3 text-left font-semibold text-gray-600">ID</th>
+            <th class="px-6 py-3 text-left font-semibold text-gray-600">Nombre</th>
+            <th class="px-6 py-3 text-left font-semibold text-gray-600">Email</th>
+            <th class="px-6 py-3 text-left font-semibold text-gray-600">Rol</th>
+            <th class="px-6 py-3 text-left font-semibold text-gray-600">Registrado</th>
+            <th class="px-6 py-3 text-center font-semibold text-gray-600">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          @for (user of users(); track user.id) {
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 text-gray-500">{{ user.id }}</td>
+              <td class="px-6 py-4 font-medium text-gray-800">{{ user.name }}</td>
+              <td class="px-6 py-4 text-gray-600">{{ user.email }}</td>
+              <td class="px-6 py-4">
+                @if (user.role === 'admin') {
+                  <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">
+                    Admin
+                  </span>
+                } @else {
+                  <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
+                    Usuario
+                  </span>
+                }
+              </td>
+              <td class="px-6 py-4 text-gray-500">{{ user.created_at | date: 'dd/MM/yyyy' }}</td>
+              <td class="px-6 py-4 text-center">
+                <button
+                  (click)="deleteUser(user)"
+                  class="text-red-500 hover:text-red-700 text-xs font-medium transition-colors"
+                  [attr.aria-label]="'Eliminar usuario ' + user.name"
+                >
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="px-6 py-8 text-center text-gray-400">
+                No hay usuarios registrados.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginación -->
+    @if (pagination(); as meta) {
+      <div class="mt-4 flex items-center justify-between text-sm text-gray-500">
+        <span>
+          Mostrando {{ meta.from ?? 0 }} - {{ meta.to ?? 0 }} de {{ meta.total }} usuarios
+        </span>
+        <div class="flex gap-2">
+          <button
+            (click)="prevPage()"
+            [disabled]="currentPage() === 1"
+            aria-label="Página anterior"
+            class="px-3 py-1 border rounded-lg disabled:opacity-40 hover:bg-gray-100 transition-colors">
+            Anterior
+          </button>
+          <span class="px-3 py-1" aria-live="polite">{{ currentPage() }} / {{ meta.last_page }}</span>
+          <button
+            (click)="nextPage()"
+            [disabled]="currentPage() === meta.last_page"
+            aria-label="Página siguiente"
+            class="px-3 py-1 border rounded-lg disabled:opacity-40 hover:bg-gray-100 transition-colors">
+            Siguiente
+          </button>
+        </div>
+      </div>
+    }
+  }
+</div>

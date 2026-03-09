@@ -1,0 +1,46 @@
+<!-- Contenedor sticky de toasts: aria-live para lectores de pantalla -->
+<div
+  aria-live="polite"
+  aria-atomic="false"
+  class="fixed bottom-4 right-4 z-50 flex flex-col gap-3 w-full max-w-sm pointer-events-none"
+>
+  @for (notification of notificationService.notifications(); track notification.id) {
+    <div
+      [class]="getClasses(notification.type)"
+      role="alert"
+      class="pointer-events-auto"
+    >
+      <!-- Ícono según tipo -->
+      <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        @if (notification.type === 'success') {
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M5 13l4 4L19 7" />
+        } @else if (notification.type === 'error') {
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M6 18L18 6M6 6l12 12" />
+        } @else if (notification.type === 'warning') {
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        } @else {
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20A10 10 0 0012 2z" />
+        }
+      </svg>
+
+      <!-- Mensaje -->
+      <span class="flex-1">{{ notification.message }}</span>
+
+      <!-- Botón cerrar -->
+      <button
+        (click)="dismiss(notification)"
+        class="flex-shrink-0 text-current opacity-60 hover:opacity-100 transition-opacity"
+        [attr.aria-label]="'Cerrar notificación: ' + notification.message"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  }
+</div>
